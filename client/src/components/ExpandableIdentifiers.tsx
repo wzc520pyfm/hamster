@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { getCopy, type Locale } from '@/i18n/messages'
+import { cn } from '@/lib/utils'
 
 /**
  * Long conversationId / taskId / runtimeSessionId / assetId stay available and copyable,
@@ -9,10 +10,13 @@ export function ExpandableIdentifiers({
   locale,
   items,
   testId,
+  quiet = false,
 }: {
   locale: Locale
   items: Array<{ label: string; value: string }>
   testId?: string
+  /** Header-right quiet text control (no competing subtitle weight). */
+  quiet?: boolean
 }) {
   const t = getCopy(locale)
   const [open, setOpen] = useState(false)
@@ -20,10 +24,15 @@ export function ExpandableIdentifiers({
   if (usable.length === 0) return null
 
   return (
-    <div className="mt-1" data-testid={testId ?? 'expandable-identifiers'}>
+    <div className={cn(quiet ? 'shrink-0 text-right' : 'mt-1')} data-testid={testId ?? 'expandable-identifiers'}>
       <button
         type="button"
-        className="text-xs text-[var(--color-muted-foreground)] underline-offset-2 hover:underline"
+        className={cn(
+          'text-xs underline-offset-2 hover:underline',
+          quiet
+            ? 'text-[var(--color-tertiary)]'
+            : 'text-[var(--color-muted-foreground)]',
+        )}
         aria-expanded={open}
         data-testid="expandable-identifiers-toggle"
         onClick={() => setOpen((v) => !v)}
@@ -31,7 +40,13 @@ export function ExpandableIdentifiers({
         {open ? t.hideIdentifiers : t.showIdentifiers}
       </button>
       {open ? (
-        <ul className="mt-1.5 flex flex-col gap-1" data-testid="expandable-identifiers-list">
+        <ul
+          className={cn(
+            'mt-1.5 flex flex-col gap-1',
+            quiet && 'items-end text-left',
+          )}
+          data-testid="expandable-identifiers-list"
+        >
           {usable.map((item) => (
             <li
               key={`${item.label}:${item.value}`}
@@ -42,7 +57,7 @@ export function ExpandableIdentifiers({
               </span>
               <button
                 type="button"
-                className="rounded border border-[var(--color-border)] bg-white px-1.5 py-0.5 text-[10px] text-[var(--color-foreground)] hover:bg-[var(--color-muted)]"
+                className="rounded border border-[var(--color-border)] bg-[var(--color-raised)] px-1.5 py-0.5 text-[10px] text-[var(--color-foreground)] hover:bg-[var(--color-sunken)]"
                 data-testid="copy-identifier"
                 onClick={() => {
                   void navigator.clipboard?.writeText(item.value)

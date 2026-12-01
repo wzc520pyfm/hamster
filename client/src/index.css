@@ -7,37 +7,56 @@
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  --color-background: #f3f6f9;
-  --color-foreground: #1a2330;
-  --color-card: #ffffff;
-  --color-card-foreground: #1a2330;
-  --color-muted: #e7edf3;
-  --color-muted-foreground: #5b6b7c;
-  --color-border: #d5dee8;
-  --color-primary: #2c4f73;
-  --color-primary-foreground: #f7fbff;
-  --color-accent: #dfe8f2;
-  --color-accent-foreground: #1a2330;
+  /* Warm paper canvas — light theme only (dark / warm-black is a later slice). */
+  --color-canvas: #f3f1ec;
+  --color-sheet: #fcfaf7;
+  --color-raised: #fffefb;
+  --color-sunken: #ebe8e2;
+  --color-ink: #1b1916;
+  --color-secondary: #5a574f;
+  --color-tertiary: #6e6a63;
+  --color-steel: #2c4f73;
+  --color-steel-foreground: #f7fbff;
+  --color-attention: #8a4e10;
+  --color-attention-wash: #f3e4c8;
+  --color-success: #2c5e45;
+
+  /* Compatibility aliases used across existing classNames. */
+  --color-background: #f3f1ec;
+  --color-foreground: #1b1916;
+  --color-card: #fffefb;
+  --color-card-foreground: #1b1916;
+  --color-muted: #ebe8e2;
+  --color-muted-foreground: #5a574f;
+  --color-border: rgba(27, 25, 22, 0.1);
+  --color-primary: #1b1916;
+  --color-primary-foreground: #fcfaf7;
+  --color-accent: #ebe8e2;
+  --color-accent-foreground: #1b1916;
   --color-destructive: #8b3a3a;
   --color-ring: #2c4f73;
-  --color-wash: #eef3f7;
-  --color-chat-ground: #f3f6f9;
-  --color-bubble-user: #2c4f73;
-  --color-bubble-user-fg: #f7fbff;
-  --color-bubble-assistant: #e7edf3;
-  --color-bubble-assistant-fg: #1a2330;
+  --color-wash: #f3f1ec;
+  --color-chat-ground: #f3f1ec;
+  --color-bubble-user: #1b1916;
+  --color-bubble-user-fg: #fcfaf7;
+  --color-bubble-assistant: #ebe8e2;
+  --color-bubble-assistant-fg: #1b1916;
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-bubble: 1rem;
   --radius-composer: 1.5rem;
+  --radius-sheet: 14px;
   --shell-sidebar-width: 14rem;
   --reading-column: 40rem;
   --bubble-max: 36rem;
+  --shadow-sheet: 0 1px 2px rgba(27, 25, 22, 0.04), 0 8px 28px rgba(27, 25, 22, 0.07);
+  --shadow-raised: 0 1px 2px rgba(27, 25, 22, 0.05), 0 4px 16px rgba(27, 25, 22, 0.05);
+  --shadow-composer: 0 1px 2px rgba(27, 25, 22, 0.05), 0 8px 24px rgba(27, 25, 22, 0.08);
 }
 
 :root {
-  --sidebar: #eef3f7;
+  --sidebar: transparent;
 }
 
 * {
@@ -63,14 +82,9 @@ body {
   margin: 0;
   color: var(--color-foreground);
   font-family: var(--font-sans);
-  /* Quiet page ground — faint steel haze only; no large radial marketing stage. */
-  background-color: var(--color-chat-ground);
-  background-image: linear-gradient(
-    180deg,
-    rgba(44, 79, 115, 0.035) 0%,
-    transparent 28%,
-    transparent 100%
-  );
+  /* Warm paper window ground — no cold steel wash, no marketing radial stage. */
+  background-color: var(--color-canvas);
+  background-image: none;
   background-attachment: fixed;
 }
 

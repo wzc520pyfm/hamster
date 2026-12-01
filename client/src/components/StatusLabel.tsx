@@ -35,7 +35,7 @@ export function TaskStatusLabel({ status, locale }: { status: TaskStatus; locale
     >
       {status === 'running' ? (
         <span className="inline-flex items-center gap-1.5">
-          <span className="size-1.5 animate-pulse rounded-full bg-[#2c4f73]" aria-hidden />
+          <span className="size-1.5 animate-pulse rounded-full bg-[var(--color-steel)]" aria-hidden />
           {taskStatusLabel(status, locale)}
         </span>
       ) : (

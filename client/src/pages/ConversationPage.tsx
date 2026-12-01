@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { ExpandableIdentifiers } from '@/components/ExpandableIdentifiers'
 import { PendingApprovalDock } from '@/components/PendingApprovalDock'
 import { TaskCard } from '@/components/TaskCard'
-import { Button } from '@/components/ui/button'
 import { getCopy, type Locale } from '@/i18n/messages'
 import { api, isNetworkError, type Timeline, type TimelineMessage } from '@/lib/api'
 import { cn } from '@/lib/utils'
@@ -89,6 +88,7 @@ export function ConversationPage({
   const pendingApprovals = (timeline?.approvals ?? []).filter((a) => a.status === 'pending')
   // Closed approvals still appear in the timeline/history path via TaskCard state; active
   // pending tickets are pinned above the composer so Deny / Approve stay reachable.
+  const isEmpty = !timeline || (timeline.messages.length === 0 && timeline.tasks.length === 0)
 
   async function send(raw: string) {
     if (!conversationId) return
@@ -119,15 +119,16 @@ export function ConversationPage({
       data-testid="conversation-column"
       data-conversation-id={conversationId ?? undefined}
     >
-      <header className="shrink-0 border-b border-[var(--color-border)] px-3 py-2.5 md:px-4">
-        <div className="mx-auto w-full max-w-[var(--reading-column)]">
-          <h1 className="text-lg font-semibold tracking-tight text-[var(--color-foreground)]">
+      <header className="flex shrink-0 items-start justify-between gap-3 px-4 py-3 md:px-5">
+        <div className="mx-auto flex w-full max-w-[var(--reading-column)] items-start justify-between gap-3">
+          <h1 className="text-base font-semibold tracking-tight text-[var(--color-ink)]">
             {t.mainConversation}
           </h1>
           {conversationId ? (
             <ExpandableIdentifiers
               locale={locale}
               testId="conversation-identifiers"
+              quiet
               items={[{ label: 'conversationId', value: conversationId }]}
             />
           ) : null}
@@ -135,19 +136,24 @@ export function ConversationPage({
       </header>
 
       <div
-        className="min-h-0 flex-1 overflow-y-auto px-3 py-3 md:px-4"
+        className={cn(
+          'min-h-0 flex-1 overflow-y-auto px-4 py-2 md:px-5',
+          isEmpty && 'flex flex-col',
+        )}
         onScroll={(e) => {
           const el = e.currentTarget
           stickToBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80
         }}
       >
-        <div className="mx-auto flex w-full max-w-[var(--reading-column)] flex-col gap-2.5">
-          {!timeline || (timeline.messages.length === 0 && timeline.tasks.length === 0) ? (
-            <p className="text-sm text-[var(--color-muted-foreground)] whitespace-normal">
+        {isEmpty ? (
+          <div className="flex flex-1 items-center justify-center px-6 py-8">
+            <p className="max-w-[var(--reading-column)] text-center text-[13.5px] text-[var(--color-tertiary)] whitespace-normal">
               {t.noMessages}
             </p>
-          ) : (
-            renderTimeline(timeline.messages, taskById, locale, {
+          </div>
+        ) : (
+          <div className="mx-auto flex w-full max-w-[var(--reading-column)] flex-col gap-2.5">
+            {renderTimeline(timeline!.messages, taskById, locale, {
               onCheckProgress: (taskId) => void send(`progress ${taskId}`),
               onSteer: async (taskId, message) => {
                 await api.steerTask(taskId, message)
@@ -158,13 +164,13 @@ export function ConversationPage({
                 await refresh()
                 onApprovalsChanged()
               },
-            })
-          )}
-          <div ref={bottomRef} />
-        </div>
+            })}
+            <div ref={bottomRef} />
+          </div>
+        )}
       </div>
 
-      <div className="shrink-0 border-t border-[var(--color-border)] bg-[var(--color-chat-ground)] px-3 pt-2 md:px-4">
+      <div className="shrink-0 px-4 pt-2 md:px-5">
         <div className="mx-auto flex w-full max-w-[var(--reading-column)] flex-col gap-2">
           {/* One summary only — SUMMARY → full ticket on /approvals?id=… → CONFIRM. No Approve here. */}
           <PendingApprovalDock
@@ -180,23 +186,23 @@ export function ConversationPage({
           />
 
           {error && !connectionError ? (
-            <div className="rounded-md border border-[#e2c4c4] bg-[#f8ecec] px-3 py-2 text-sm text-[var(--color-destructive)] whitespace-normal">
+            <div className="rounded-[12px] bg-[var(--color-attention-wash)]/50 px-3 py-2 text-sm text-[var(--color-destructive)] whitespace-normal">
               {error}
             </div>
           ) : null}
 
           <form
-            className="safe-area-bottom shrink-0 pb-3"
+            className="safe-area-bottom shrink-0 pb-4"
             data-testid="conversation-composer"
             onSubmit={(e) => {
               e.preventDefault()
               void send(text)
             }}
           >
-            <div className="flex items-end gap-2 rounded-[var(--radius-composer)] border border-[var(--color-border)] bg-white/90 px-3 py-2 shadow-[0_1px_0_rgba(26,35,48,0.03)]">
+            <div className="flex items-end gap-2.5 rounded-[var(--radius-composer)] bg-[var(--color-raised)] px-3 py-2.5 shadow-[var(--shadow-composer)] sm:px-4">
               {/* Textarea so the full design-table placeholder can wrap on narrow widths. */}
               <textarea
-                className="min-h-[2.75rem] min-w-0 flex-1 resize-none border-0 bg-transparent px-0.5 py-1.5 text-sm leading-snug outline-none focus:ring-0 sm:min-h-10"
+                className="min-h-[2.75rem] min-w-0 flex-1 resize-none border-0 bg-transparent px-0.5 py-1.5 text-[13.5px] leading-snug text-[var(--color-ink)] outline-none placeholder:text-[var(--color-tertiary)] focus:ring-0 sm:min-h-10"
                 rows={pendingApprovals.length > 0 ? 2 : 3}
                 value={text}
                 onChange={(e) => setText(e.target.value)}
@@ -210,15 +216,26 @@ export function ConversationPage({
                   }
                 }}
               />
-              <Button
+              <button
                 type="submit"
-                size="sm"
-                className="mb-0.5 shrink-0 rounded-full"
+                className="mb-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-ink)] text-[var(--color-sheet)] transition-opacity disabled:opacity-40"
                 disabled={!conversationId || sending || !text.trim()}
                 aria-label={t.send}
+                data-testid="conversation-send"
               >
-                {t.send}
-              </Button>
+                <svg
+                  viewBox="0 0 24 24"
+                  className="size-4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 19V5M5 12l7-7 7 7" />
+                </svg>
+              </button>
             </div>
           </form>
         </div>
@@ -269,10 +286,10 @@ function renderTimeline(
         data-role={message.role}
         aria-label={isUser ? t.messageRoleUser : t.messageRoleAssistant}
         className={cn(
-          'max-w-[var(--bubble-max)] rounded-[var(--radius-bubble)] px-3.5 py-2 text-sm leading-relaxed',
+          'max-w-[var(--bubble-max)] rounded-[var(--radius-bubble)] px-3.5 py-2.5 text-sm leading-relaxed',
           isUser
-            ? 'ml-auto bg-[var(--color-bubble-user)] text-[var(--color-bubble-user-fg)]'
-            : 'mr-auto bg-[var(--color-bubble-assistant)] text-[var(--color-bubble-assistant-fg)]',
+            ? 'ml-auto rounded-br-md bg-[var(--color-bubble-user)] text-[var(--color-bubble-user-fg)]'
+            : 'mr-auto rounded-bl-md bg-[var(--color-bubble-assistant)] text-[var(--color-bubble-assistant-fg)]',
         )}
       >
         <div className="whitespace-pre-wrap break-words">

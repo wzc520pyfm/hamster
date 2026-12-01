@@ -38,7 +38,7 @@ export function TaskCard({
 
   return (
     <article
-      className="w-full rounded-lg border border-[var(--color-border)] bg-white px-3.5 py-3 shadow-[0_1px_0_rgba(26,35,48,0.03)]"
+      className="w-full rounded-[14px] bg-[var(--color-raised)] px-4 py-3 shadow-[var(--shadow-raised)]"
       data-testid="task-card"
       style={{ animation: 'card-in 360ms ease-out' }}
     >
@@ -65,7 +65,7 @@ export function TaskCard({
 
       {task.status === 'failed' && failureReason ? (
         <div
-          className="mt-3 rounded-md border border-[#e2c4c4] bg-[#f8ecec] px-2.5 py-2 text-sm text-[var(--color-destructive)]"
+          className="mt-3 rounded-[10px] bg-[var(--color-attention-wash)]/55 px-2.5 py-2 text-sm text-[var(--color-destructive)]"
           data-testid="task-failure-reason"
         >
           <div className="text-xs font-medium text-[var(--color-muted-foreground)]">
@@ -189,7 +189,7 @@ export function TaskCard({
             }}
           >
             <input
-              className="h-8 min-w-0 flex-1 rounded-md border border-[var(--color-border)] bg-white px-2.5 text-sm outline-none focus:ring-2 focus:ring-[var(--color-ring)]"
+              className="h-8 min-w-0 flex-1 rounded-[10px] border border-[var(--color-border)] bg-[var(--color-sheet)] px-2.5 text-sm outline-none focus:ring-2 focus:ring-[var(--color-ring)]"
               value={steerText}
               onChange={(e) => setSteerText(e.target.value)}
               placeholder={t.steerPrompt}

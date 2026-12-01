@@ -155,7 +155,7 @@ export function DashboardView({
 
   if (!asset || !asset.openui) {
     return (
-      <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] p-4">
+      <div className="rounded-[14px] bg-[var(--color-raised)] p-4 shadow-[var(--shadow-raised)]">
         <p className="text-sm">{t.error}</p>
         <p className="mt-1 text-sm text-[var(--color-muted-foreground)]">{error}</p>
         <Button className="mt-3" size="sm" variant="outline" asChild>
@@ -167,7 +167,7 @@ export function DashboardView({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <header className="shrink-0 border-b border-[var(--color-border)] px-3 py-2.5 md:px-4">
+      <header className="shrink-0 px-4 py-3 md:px-5">
         <div className="mx-auto flex w-full max-w-[var(--reading-column)] flex-col gap-3">
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
             <div className="min-w-0">
@@ -176,7 +176,7 @@ export function DashboardView({
                   <Link to="/">{t.backToConversation}</Link>
                 </Button>
               </div>
-              <h1 className="text-xl font-semibold tracking-tight text-[var(--color-foreground)]">
+              <h1 className="text-xl font-semibold tracking-tight text-[var(--color-ink)]">
                 {asset.title}
               </h1>
               <div className="mt-1 text-xs text-[var(--color-muted-foreground)] whitespace-normal">
@@ -224,8 +224,8 @@ export function DashboardView({
       </header>
 
       {/* Stable OpenUI Renderer — never keyed by refreshToken (would remount layout). */}
-      <div className="min-h-0 flex-1 overflow-auto px-3 py-3 md:px-4">
-        <div className="mx-auto w-full max-w-[var(--reading-column)] rounded-lg border border-[var(--color-border)] bg-white p-3.5">
+      <div className="min-h-0 flex-1 overflow-auto px-4 py-3 md:px-5">
+        <div className="mx-auto w-full max-w-[var(--reading-column)] rounded-[14px] bg-[var(--color-raised)] p-3.5 shadow-[var(--shadow-raised)]">
           <RefreshTokenContext.Provider value={refreshToken}>
             <Renderer
               response={asset.openui}

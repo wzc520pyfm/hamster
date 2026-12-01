@@ -8,13 +8,14 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-[var(--color-primary)] text-[var(--color-primary-foreground)] hover:opacity-90',
+        default: 'bg-[var(--color-ink)] text-[var(--color-sheet)] hover:opacity-90',
         secondary:
-          'bg-[var(--color-accent)] text-[var(--color-accent-foreground)] hover:bg-[var(--color-muted)]',
+          'bg-[var(--color-sunken)] text-[var(--color-ink)] hover:bg-[var(--color-sunken)]/80',
         outline:
-          'border border-[var(--color-border)] bg-[var(--color-card)] hover:bg-[var(--color-muted)]',
-        ghost: 'hover:bg-[var(--color-muted)]',
-        destructive: 'bg-[var(--color-destructive)] text-white hover:opacity-90',
+          'border border-[var(--color-border)] bg-[var(--color-raised)] hover:bg-[var(--color-sunken)]',
+        ghost: 'hover:bg-[var(--color-sunken)]',
+        destructive:
+          'border border-[var(--color-destructive)]/40 bg-transparent text-[var(--color-destructive)] hover:bg-[var(--color-attention-wash)]/50',
       },
       size: {
         default: 'h-9 px-3.5',

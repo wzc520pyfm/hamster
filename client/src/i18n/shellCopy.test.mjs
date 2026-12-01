@@ -1,5 +1,5 @@
 /**
- * Shell hierarchy pass — locked copy + structure contracts (no React mount).
+ * Shell hierarchy pass — locked copy + warm-paper surface contracts (no React mount).
  * Official EN/ZH strings must stay verbatim; approval dock must not expose Approve.
  */
 import assert from 'node:assert/strict'
@@ -126,14 +126,25 @@ test('official EN/ZH task / control / approval / freshness copy stay locked', as
   }
 })
 
-test('shell is full-bleed: no max-w-6xl / md:p-4 centering card stage', () => {
+test('shell is full-bleed warm paper: floating sheet, no cold centering stage', () => {
   const shell = read('components/Shell.tsx')
   assert.equal(shell.includes('max-w-6xl'), false)
   assert.equal(shell.includes('md:p-4'), false)
   assert.equal(shell.includes('md:gap-4'), false)
   assert.match(shell, /data-shell-fullbleed="true"/)
+  assert.match(shell, /data-shell-warm-paper="true"/)
   assert.match(shell, /--shell-sidebar-width/)
-  assert.match(shell, /border-r border-\[var\(--color-border\)\]/)
+  assert.match(shell, /data-testid="shell-sheet"/)
+  assert.match(shell, /color-canvas/)
+  assert.match(shell, /color-sheet/)
+  assert.match(shell, /radius-sheet/)
+  assert.match(shell, /shadow-sheet/)
+  // No vertical hard rule between sidebar and sheet.
+  assert.equal(shell.includes('border-r border-[var(--color-border)]'), false)
+  // Selected nav uses sunken surface, not a cold-blue selected bar.
+  assert.match(shell, /color-sunken/)
+  assert.equal(shell.includes('eef3f7'), false)
+  assert.equal(shell.includes('f3f6f9'), false)
 })
 
 test('sidebar/top-bar brand mark uses mascot icon beside plain-text Hamster', () => {
@@ -158,16 +169,19 @@ test('narrow drawer keeps official Close menu fully inside the panel', async () 
   // Close control is rendered inside the drawer panel, not on the obscured top bar.
   assert.match(shell, /data-testid="shell-drawer"/)
   const drawerIdx = shell.indexOf('data-testid="shell-drawer"')
-  const closeInDrawerIdx = shell.indexOf('{t.closeMenu}', drawerIdx)
+  const closeChildIdx = shell.indexOf('>\n                  {t.closeMenu}', drawerIdx)
   assert.ok(drawerIdx > 0)
-  assert.ok(closeInDrawerIdx > drawerIdx, 'Close menu must render inside the drawer')
+  assert.ok(closeChildIdx > drawerIdx, 'Close menu must render inside the drawer')
   // Top-bar open control must not switch to Close menu (that was the clip).
-  const topBarToggleSlice = shell.slice(
-    shell.indexOf('Narrow top bar'),
-    shell.indexOf('Desktop sidebar'),
+  const narrowHeader = shell.slice(
+    shell.indexOf('Narrow top bar — lives inside the sheet'),
+    shell.indexOf('standalone && location.pathname'),
   )
-  assert.equal(topBarToggleSlice.includes('{t.closeMenu}'), false)
-  assert.match(topBarToggleSlice, /\{t\.openMenu\}/)
+  assert.equal(narrowHeader.includes('{t.closeMenu}'), false)
+  assert.match(narrowHeader, /\{t\.openMenu\}/)
+  // Close menu keeps whitespace-nowrap so the official label stays fully visible.
+  const closeBtnSlice = shell.slice(Math.max(drawerIdx, closeChildIdx - 350), closeChildIdx)
+  assert.match(closeBtnSlice, /whitespace-nowrap/)
 })
 
 test('default control-plane title maps to locked t.mainConversation for sidebar subtitle', async () => {
@@ -194,6 +208,12 @@ test('conversation messages are bubbles without visible USER/ASSISTANT labels', 
   assert.match(page, /data-testid="conversation-composer"/)
   assert.match(page, /ExpandableIdentifiers/)
   assert.match(page, /data-conversation-id/)
+  // Circular send: accessible name required; arrow-only visible style (no clipped 发).
+  assert.match(page, /aria-label=\{t\.send\}/)
+  assert.match(page, /data-testid="conversation-send"/)
+  assert.equal(/>\s*\{t\.send\}\s*</.test(page), false)
+  // Quiet header control — Show identifiers is not a competing subtitle.
+  assert.match(page, /quiet/)
 })
 
 test('task cards collapse ids, keep failure + receipts visible, use N updates', () => {
@@ -209,6 +229,7 @@ test('task cards collapse ids, keep failure + receipts visible, use N updates', 
   assert.match(card, /t\.cancel/)
   assert.match(card, /t\.steer/)
   assert.match(card, /t\.openDashboard/)
+  assert.match(card, /color-raised/)
 })
 
 test('approval dock has View details + Deny only; full card Deny then Approve', () => {
@@ -238,10 +259,13 @@ test('approval dock has View details + Deny only; full card Deny then Approve', 
   assert.ok(denyIdx > actionsIdx)
   assert.ok(approveIdx > denyIdx)
 
-  // Primary button stays steel; no PiBot blues / green-check affordances in this card.
+  // Approve primary is warm ink — never success green / green-check affordances.
+  assert.match(full, /color-ink/)
+  assert.equal(full.includes('#2C5E45'), false)
   assert.equal(full.includes('#1084fe'), false)
   assert.equal(full.includes('#0c64c1'), false)
   assert.equal(full.includes('#9159fe'), false)
+  assert.equal(full.includes('#B83A0A'), false)
 })
 
 test('dashboard / assets / approvals pages share reading-column shell chrome', () => {
@@ -256,16 +280,31 @@ test('dashboard / assets / approvals pages share reading-column shell chrome', (
   assert.match(dash, /ExpandableIdentifiers/)
 })
 
-test('tokens: steel palette, system font stack, Fraunces only as display token', () => {
+test('tokens: warm paper palette, system font stack, Fraunces only as display token', () => {
   const css = read('index.css')
-  assert.match(css, /--color-primary: #2c4f73/)
-  assert.match(css, /--color-primary-foreground: #f7fbff/)
-  assert.match(css, /--color-background: #f3f6f9/)
-  assert.match(css, /--color-wash: #eef3f7/)
+  assert.match(css, /--color-canvas: #f3f1ec/)
+  assert.match(css, /--color-sheet: #fcfaf7/)
+  assert.match(css, /--color-raised: #fffefb/)
+  assert.match(css, /--color-sunken: #ebe8e2/)
+  assert.match(css, /--color-ink: #1b1916/)
+  assert.match(css, /--color-steel: #2c4f73/)
+  assert.match(css, /--color-steel-foreground: #f7fbff/)
+  assert.match(css, /--color-attention: #8a4e10/)
+  assert.match(css, /--color-attention-wash: #f3e4c8/)
+  assert.match(css, /--color-success: #2c5e45/)
   assert.match(css, /--color-destructive: #8b3a3a/)
+  assert.match(css, /--color-bubble-user: #1b1916/)
+  assert.match(css, /--color-bubble-assistant: #ebe8e2/)
   assert.match(css, /-apple-system/)
   assert.match(css, /--font-display: "Fraunces"/)
   assert.match(css, /--radius-composer: 1\.5rem/)
   assert.match(css, /--bubble-max: 36rem/)
+  // Forbidden cold wash / reference-product colors must not ship as tokens.
+  assert.equal(css.includes('#eef3f7'), false)
+  assert.equal(css.includes('#f3f6f9'), false)
+  assert.equal(css.includes('#B83A0A'), false)
+  assert.equal(css.includes('#F5F4F2'), false)
+  assert.equal(css.includes('#FCFBF9'), false)
+  assert.equal(css.includes('#E8E4DC'), false)
   assert.equal(css.includes('radial-gradient(1200px'), false)
 })

@@ -60,7 +60,7 @@ const KpiGrid = defineComponent({
       {(props.items ?? []).map((kpi) => (
         <div
           key={kpi.label}
-          className="rounded-lg border border-[var(--color-border)] bg-[var(--color-muted)]/40 p-3"
+          className="rounded-[12px] bg-[var(--color-sunken)]/70 p-3"
         >
           <div className="text-xs text-[var(--color-muted-foreground)]">{kpi.label}</div>
           <div className="mt-1 text-xl font-semibold tabular-nums">{kpi.value}</div>

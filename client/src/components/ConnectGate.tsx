@@ -106,18 +106,18 @@ function ConnectGateInner() {
   }
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4">
+    <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center bg-[var(--color-canvas)] px-4">
       <form
-        className="flex flex-col gap-3 rounded-lg border border-[var(--color-border)] bg-white p-4"
+        className="flex flex-col gap-3 rounded-[14px] bg-[var(--color-raised)] p-4 shadow-[var(--shadow-sheet)]"
         onSubmit={onSubmit}
         data-testid="connect-gate"
       >
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-[var(--color-foreground)]">
+          <h1 className="text-xl font-semibold tracking-tight text-[var(--color-ink)]">
             {t.connectGateTitle}
           </h1>
           <label
-            className="mt-1 block text-sm text-[var(--color-muted-foreground)]"
+            className="mt-1 block text-sm text-[var(--color-secondary)]"
             htmlFor="connect-gate-address"
           >
             {t.connectAddressLabel}
@@ -125,7 +125,7 @@ function ConnectGateInner() {
         </div>
         <input
           id="connect-gate-address"
-          className="h-10 rounded-md border border-[var(--color-border)] bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-[var(--color-ring)]"
+          className="h-10 rounded-[10px] border border-[var(--color-border)] bg-[var(--color-sheet)] px-3 text-sm outline-none focus:ring-2 focus:ring-[var(--color-ring)]"
           value={address}
           onChange={(e) => setAddress(e.target.value)}
           placeholder="http://localhost:3000"
@@ -138,7 +138,7 @@ function ConnectGateInner() {
           {failedOnce ? t.retry : t.connectAction}
         </Button>
         {busy ? (
-          <p className="text-sm text-[var(--color-muted-foreground)]" data-testid="connect-gate-connecting">
+          <p className="text-sm text-[var(--color-tertiary)]" data-testid="connect-gate-connecting">
             {t.connecting}
           </p>
         ) : null}

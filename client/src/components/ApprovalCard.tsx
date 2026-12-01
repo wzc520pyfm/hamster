@@ -62,12 +62,12 @@ export function ApprovalCard({
       data-approval-id={approval.id}
       data-focused={focused ? 'true' : 'false'}
       data-unapproved={closedUnapproved ? 'true' : 'false'}
-      className={`w-full max-w-[var(--reading-column)] rounded-lg border bg-white p-3.5 ${
+      className={`w-full max-w-[var(--reading-column)] rounded-[14px] bg-[var(--color-raised)] p-4 shadow-[var(--shadow-raised)] ${
         focused
-          ? 'border-[var(--color-ring)] ring-2 ring-[var(--color-ring)]'
+          ? 'ring-2 ring-[var(--color-steel)]'
           : closedUnapproved
-            ? 'border-[#e2c4c4]'
-            : 'border-[var(--color-border)]'
+            ? 'ring-1 ring-[var(--color-destructive)]/30'
+            : ''
       }`}
     >
       <header className="flex flex-wrap items-start justify-between gap-2">
@@ -138,6 +138,7 @@ export function ApprovalCard({
             type="button"
             size="sm"
             variant="outline"
+            className="border-[var(--color-destructive)]/35 text-[var(--color-destructive)]"
             disabled={busy || actionsDisabled}
             data-testid="approval-deny"
             onClick={async () => {
@@ -155,7 +156,7 @@ export function ApprovalCard({
           <Button
             type="button"
             size="sm"
-            className="bg-[var(--color-primary)] text-[var(--color-primary-foreground)]"
+            className="bg-[var(--color-ink)] text-[var(--color-sheet)] hover:opacity-90"
             disabled={busy || actionsDisabled}
             data-testid="approval-approve"
             onClick={async () => {

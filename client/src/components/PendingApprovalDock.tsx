@@ -46,7 +46,7 @@ export function PendingApprovalDock({
       data-pending-count={pending.length}
     >
       <article
-        className="rounded-lg border border-[var(--color-border)] bg-white px-3 py-2.5"
+        className="rounded-[14px] bg-[var(--color-raised)] px-3.5 py-3 shadow-[var(--shadow-raised)]"
         data-testid="approval-summary"
         data-approval-id={primary.id}
       >
@@ -77,6 +77,7 @@ export function PendingApprovalDock({
               type="button"
               size="sm"
               variant="outline"
+              className="border-[var(--color-destructive)]/35 text-[var(--color-destructive)]"
               data-testid="approval-deny"
               onClick={() => void onDeny(primary.id)}
             >

@@ -65,15 +65,15 @@ export function ApprovalsPage({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <header className="shrink-0 border-b border-[var(--color-border)] px-3 py-2.5 md:px-4">
+      <header className="shrink-0 px-4 py-3 md:px-5">
         <div className="mx-auto w-full max-w-[var(--reading-column)]">
-          <h1 className="text-lg font-semibold tracking-tight text-[var(--color-foreground)]">
+          <h1 className="text-base font-semibold tracking-tight text-[var(--color-ink)]">
             {t.approvals}
           </h1>
         </div>
       </header>
 
-      <div className="mx-auto flex w-full max-w-[var(--reading-column)] flex-col gap-3 px-3 py-3 md:px-4">
+      <div className="mx-auto flex w-full max-w-[var(--reading-column)] flex-col gap-3 px-4 py-3 md:px-5">
         {error && !connectionError ? (
           <p className="text-sm text-[var(--color-destructive)] whitespace-normal">{error}</p>
         ) : null}

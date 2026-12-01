@@ -191,11 +191,19 @@ export function Shell({
               style={{ animation: 'shell-in 280ms ease-out' }}
               data-testid="shell-drawer"
             >
-              <div className="mb-5 flex items-start justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-2 px-1">
+              {/* Brand stays full-width natural size (no shrink-to-clip); wrap Close menu
+                  when EN “Close menu” + badge cannot share a single 18rem row with Hamster. */}
+              <div
+                className="mb-5 flex flex-wrap items-start justify-between gap-x-2 gap-y-2"
+                data-testid="shell-drawer-header"
+              >
+                <div className="flex shrink-0 items-center gap-2 px-1">
                   {brandMark}
-                  <div className="min-w-0">
-                    <div className="font-[family-name:var(--font-display)] text-2xl font-medium tracking-tight text-[var(--color-ink)]">
+                  <div>
+                    <div
+                      className="font-[family-name:var(--font-display)] text-2xl font-medium tracking-tight whitespace-nowrap text-[var(--color-ink)]"
+                      data-testid="shell-drawer-brand"
+                    >
                       {t.brand}
                     </div>
                     <div className="mt-0.5 text-[10.5px] text-[var(--color-tertiary)]">
@@ -206,7 +214,7 @@ export function Shell({
                 <button
                   type="button"
                   data-testid="shell-menu-toggle"
-                  className="inline-flex h-9 shrink-0 items-center rounded-md bg-[var(--color-raised)] px-3 text-sm font-medium whitespace-nowrap shadow-[var(--shadow-raised)]"
+                  className="ml-auto inline-flex h-9 shrink-0 items-center rounded-md bg-[var(--color-raised)] px-3 text-sm font-medium whitespace-nowrap shadow-[var(--shadow-raised)]"
                   aria-expanded={true}
                   aria-controls={panelId}
                   onClick={() => setMenuOpen(false)}

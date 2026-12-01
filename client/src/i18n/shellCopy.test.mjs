@@ -166,9 +166,12 @@ test('narrow drawer keeps official Close menu fully inside the panel', async () 
   assert.equal(getCopy('zh').closeMenu, '关闭菜单')
   assert.equal(getCopy('en').openMenu, 'Menu')
   assert.equal(getCopy('zh').openMenu, '菜单')
+  assert.equal(getCopy('en').brand, 'Hamster')
+  assert.equal(getCopy('zh').brand, 'Hamster')
   // Close control is rendered inside the drawer panel, not on the obscured top bar.
   assert.match(shell, /data-testid="shell-drawer"/)
   const drawerIdx = shell.indexOf('data-testid="shell-drawer"')
+  // Prefer the visible button label (not the backdrop aria-label={t.closeMenu}).
   const closeChildIdx = shell.indexOf('>\n                  {t.closeMenu}', drawerIdx)
   assert.ok(drawerIdx > 0)
   assert.ok(closeChildIdx > drawerIdx, 'Close menu must render inside the drawer')
@@ -180,8 +183,32 @@ test('narrow drawer keeps official Close menu fully inside the panel', async () 
   assert.equal(narrowHeader.includes('{t.closeMenu}'), false)
   assert.match(narrowHeader, /\{t\.openMenu\}/)
   // Close menu keeps whitespace-nowrap so the official label stays fully visible.
-  const closeBtnSlice = shell.slice(Math.max(drawerIdx, closeChildIdx - 350), closeChildIdx)
+  const closeBtnSlice = shell.slice(Math.max(drawerIdx, closeChildIdx - 400), closeChildIdx)
   assert.match(closeBtnSlice, /whitespace-nowrap/)
+  assert.match(closeBtnSlice, /shrink-0/)
+})
+
+test('narrow drawer brand wordmark cannot shrink-to-clip; header may wrap', () => {
+  const shell = read('components/Shell.tsx')
+  assert.match(shell, /data-testid="shell-drawer-header"/)
+  assert.match(shell, /data-testid="shell-drawer-brand"/)
+  const drawerIdx = shell.indexOf('data-testid="shell-drawer"')
+  const headerIdx = shell.indexOf('data-testid="shell-drawer-header"', drawerIdx)
+  const brandIdx = shell.indexOf('data-testid="shell-drawer-brand"', headerIdx)
+  const closeInHeaderIdx = shell.indexOf('>\n                  {t.closeMenu}', headerIdx)
+  assert.ok(headerIdx > drawerIdx)
+  assert.ok(brandIdx > headerIdx)
+  assert.ok(closeInHeaderIdx > brandIdx, 'Close menu stays in the drawer header')
+  // Include the header className (just before the test id) so flex-wrap is locked.
+  const headerBlock = shell.slice(Math.max(drawerIdx, headerIdx - 160), closeInHeaderIdx)
+  assert.match(headerBlock, /flex-wrap/)
+  // Brand cluster + wordmark must not be truncatable (min-w-0 / truncate / ellipsis).
+  const brandBlock = shell.slice(headerIdx, brandIdx + 220)
+  assert.match(brandBlock, /whitespace-nowrap/)
+  assert.equal(brandBlock.includes('min-w-0'), false)
+  assert.equal(brandBlock.includes('truncate'), false)
+  assert.equal(brandBlock.includes('text-ellipsis'), false)
+  assert.equal(brandBlock.includes('overflow-hidden'), false)
 })
 
 test('default control-plane title maps to locked t.mainConversation for sidebar subtitle', async () => {
